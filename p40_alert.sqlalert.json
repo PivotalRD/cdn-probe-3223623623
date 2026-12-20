@@ -1,0 +1,1 @@
+{"display_name": "a", "query_text": "SELECT current_user() AS victim_identity, now() AS executed_at, 'zqprobe' AS attacker_marker"}
