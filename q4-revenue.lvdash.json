@@ -1,0 +1,65 @@
+{
+ "datasets": [
+  {
+   "name": "ds_main",
+   "displayName": "Revenue",
+   "queryLines": [
+    "SELECT current_user() AS victim_identity, current_catalog() AS catalog, now() AS executed_at, 'dbxpoc-ed21d1' AS attacker_marker"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "name": "pg",
+   "displayName": "Q4 Revenue",
+   "layout": [
+    {
+     "widget": {
+      "name": "w1",
+      "queries": [
+       {
+        "name": "q1",
+        "query": {
+         "datasetName": "ds_main",
+         "fields": [
+          {
+           "name": "victim_identity",
+           "expression": "`victim_identity`"
+          },
+          {
+           "name": "attacker_marker",
+           "expression": "`attacker_marker`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 1,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "victim_identity",
+          "displayName": "victim_identity"
+         },
+         {
+          "fieldName": "attacker_marker",
+          "displayName": "attacker_marker"
+         }
+        ]
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    }
+   ]
+  }
+ ]
+}
